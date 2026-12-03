@@ -5,10 +5,12 @@
 
 Each version contains `certificate.pem`, its matching `private-key.pem`, and `metadata.json`.
 
-If your client requires a single PKCS#12 (`.p12`) file rather than separate PEM files, combine them using OpenSSL:
+If your client requires a single PKCS#12 (`.p12`) file rather than separate PEM files, combine them using OpenSSL.
+
+> **Note:** Compiling in legacy mode and leaving the `-passout pass:` option empty may be required for import into [Gearslip](https://github.com/twinksoftware/Gearslip/) and similar projects.
 
 ```bash
-openssl pkcs12 -export -out carservice.p12 -inkey private-key.pem -in certificate.pem
+openssl pkcs12 -export -legacy -out carservice_legacy_nopass.p12 -inkey private-key.pem -in certificate.pem -name "CarService" -passout pass:
 ```
 
-*When prompted, enter a simple export password (e.g., `1234`), as some Android keystores reject passwordless `.p12` files.*
+> *(If you are running an older version of OpenSSL and get an `unknown option -legacy` error, simply omit the `-legacy` flag from the command.)*
